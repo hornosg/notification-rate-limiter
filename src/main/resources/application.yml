@@ -1,0 +1,24 @@
+spring:
+  application:
+    name: notification-rate-limiter
+
+server:
+  port: 8080
+
+rate-limiter:
+  rules:
+    - tenant: "acme"
+      project: "project-a"
+      path: "/api/v1/notifications"
+      limit: 10
+      window-seconds: 60
+    - tenant: "acme"
+      project: "project-b"
+      path: "/api/v1/notifications"
+      limit: 5
+      window-seconds: 60
+    - tenant: "*"
+      project: "*"
+      path: "/**"
+      limit: 3
+      window-seconds: 60
